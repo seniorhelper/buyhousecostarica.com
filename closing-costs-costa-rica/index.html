@@ -172,7 +172,7 @@
 <label for="pt">Municipal property tax (% a year)</label><input id="pt" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.25">
 <label for="b">Your share of the costs</label><select id="b"><option value="1">I pay all of it</option><option value="0.5">Split 50/50 with the seller</option></select>
 </div><div class="res" aria-live="polite">
-<div><span>Transfer tax</span><b id="r1">$4,500</b></div><div><span>Stamps and registry</span><b id="r2">$1,950</b></div><div><span>Notary fee</span><b id="r3">$3,397</b></div><div><span>VAT on the notary fee</span><b id="r4">$442</b></div><div><span>Escrow</span><b id="r5">$750</b></div><div class="tot"><span>Estimated closing costs</span><b id="r6">$11,039</b></div><div><span>As a share of price</span><b id="r7">3.7%</b></div><div><span>Property tax, per year (estimate)</span><b id="r8">$750</b></div>
+<div><span>Transfer tax</span><b id="r1">$4,500</b></div><div><span>Stamps and registry</span><b id="r2">$1,950</b></div><div><span>Notary fee</span><b id="r3">$3,397</b></div><div><span>VAT on the notary fee</span><b id="r4">$442</b></div><div><span>Escrow</span><b id="r5">$750</b></div><div class="tot"><span id="r6l">Estimated closing costs</span><b id="r6">$11,039</b></div><div><span>As a share of price</span><b id="r7">3.7%</b></div><div><span>Property tax, per year (estimate)</span><b id="r8">$750</b></div>
 <p class="hint">This is an estimate, not a quote. It leaves out your own attorney’s due diligence, a survey, an inspection, a mortgage and company costs.</p></div></div></section>
 <section><h2>Where each number comes from</h2>
 <div class="tb"><table><thead><tr><th>Cost</th><th>Rate</th><th>What to know</th></tr></thead><tbody>
@@ -219,7 +219,7 @@ function go(){
  if(p<=0)return;
  var flat=$('e').value==='flat',evr=+$('ev').value;if(!isFinite(evr)||evr<0)evr=flat?1000:0.25;
  var a=b*pc('t',1.5),s=b*pc('s',0.65),n=$('n').value===''?scale(b*x)/x:b*pc('n',0),v=n*pc('v',13),e=flat?evr:p*evr/100,t=(a+s+n+v+e)*k;
- $('r1').textContent=m(a);$('r2').textContent=m(s);$('r3').textContent=m(n);$('r4').textContent=m(v);$('r5').textContent=m(e);$('r6').textContent=m(t);$('r7').textContent=(t/p*100).toFixed(1)+'%';$('r8').textContent=m(b*pc('pt',0.25))
+ $('r1').textContent=m(a);$('r2').textContent=m(s);$('r3').textContent=m(n);$('r4').textContent=m(v);$('r5').textContent=m(e);$('r6').textContent=m(t);$('r6l').textContent=k<1?'Your half of the costs above':'Estimated closing costs';$('r7').textContent=(t/p*100).toFixed(1)+'%';$('r8').textContent=m(b*pc('pt',0.25))
 }
 $('e').addEventListener('change',function(){$('ev').value=this.value==='flat'?1000:0.25});
 document.getElementById('cc').addEventListener('input',go);go();
